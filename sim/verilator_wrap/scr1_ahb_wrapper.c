@@ -11,7 +11,14 @@
 
 Vscr1_top_tb_ahb *top;
 
+// Global simülasyon zamanı
 vluint64_t main_time = 0;
+
+// Verilator'un $time için beklediği fonksiyon
+double sc_time_stamp() {
+    // main_time global sayaçtan zamanı alıyoruz
+    return (double)main_time;
+}
 
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
@@ -35,22 +42,31 @@ int main(int argc, char** argv) {
 #endif // #ifdef VCD_TRACE
 
     while (!Verilated::gotFinish()) {
+        // Saat üretimi (10 time-unit periyod, 1–6 arası clock=1)
         if ((main_time % 10) == 1) {
             top->clk = 1;
         }
         if ((main_time % 10) == 6) {
             top->clk = 0;
         }
+
+        // RTL modeli değerlendir
         top->eval();
+
+        // Zamanı bir adım ilerlet
         main_time++;
+
 #ifdef VCD_TRACE
+        // VCD’e time ile birlikte dump et
         tfp->dump(main_time);
 #endif // #ifdef VCD_TRACE
     }
+
     top->final();
+
 #ifdef VCD_TRACE
     tfp->close();
 #endif // #ifdef VCD_TRACE
+
     delete top;
 }
-

@@ -5,6 +5,7 @@
 
 `include "scr1_arch_description.svh"
 `include "scr1_ahb.svh"
+`include "scr1_tb_log_srl.sv"
 `ifdef SCR1_IPIC_EN
 `include "scr1_ipic.svh"
 `endif // SCR1_IPIC_EN
@@ -347,7 +348,7 @@ scr1_top_ahb i_top (
     .dmem_hrdata        (dmem_hrdata    ),
     .dmem_hresp         (dmem_hresp     )
 );
-    scr1_tb_log_blez u_scr1_tb_log_blez();
+    scr1_tb_log_srl u_scr1_tb_log_srl();
 
 //-------------------------------------------------------------------------------
 // Memory instance
